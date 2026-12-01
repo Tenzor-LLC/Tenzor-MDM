@@ -11,8 +11,16 @@ main.js                          Map filter demo, customer-type tabs, scroll rev
 fonts/                           IBM Plex, self-hosted (SIL OFL 1.1), so no Google requests
 api/contact.js                   Vercel function: emails form submissions to info@tenzorllc.com
 nextjs/app/api/contact/route.js  Same handler for a Next.js App Router project
-brand/                           Tenzor LLC logo files (full, icon, pocket)
-favicon.svg
+brand/                           Tenzor LLC logo files (full, icon, pocket) + square PNG for search engines
+favicon.svg, favicon.ico         Browser tab icons
+apple-touch-icon.png             iPhone home screen icon
+icon-192.png, icon-512.png       Android / manifest icons
+site.webmanifest                 App name, colors, icons
+og-image.png                     1200x630 link-preview image (Slack, LinkedIn, iMessage, X)
+robots.txt, sitemap.xml          Crawling rules and the URL list for search engines
+404.html                         Branded not-found page
+vercel.json                      Clean URLs (/privacy, not /privacy.html), security and cache headers
+.vercelignore, .gitignore        Keep nextjs/, README and .DS_Store off the live site and out of git
 ```
 
 ## Deploying on tenzorllc.com
@@ -45,6 +53,15 @@ It doesn't use cookies, so no cookie banner is needed for it. Tracking custom ev
 - **Legal:** have counsel review `privacy.html` and `terms.html`. Fill in `[DATE]`, `[MAILING ADDRESS]`, `[STATE]`, `[COUNTY, STATE]`, the email provider `[NAME]` and the retention period `[24 months]`. Remove the draft banner once approved.
 - **Team:** add a one-line bio per person, and photos if you want them. Initials are shown for now.
 - **Once you have data:** switch the headline from "We're building..." to a coverage claim, and add a real coverage count to the facts strip.
+
+## SEO
+
+- **Every page:** title, meta description, canonical URL (www.tenzorllc.com), robots meta, icons and manifest.
+- **Home page:** Open Graph and Twitter card tags with `og-image.png`, plus JSON-LD structured data (Organization, WebSite, WebPage) naming Tenzor LLC, its logo and info@tenzorllc.com.
+- **Legal pages:** marked `noindex` while they're drafts and left out of the sitemap. Once counsel signs off, delete the draft banner, change their robots meta to `index, follow`, and add `/privacy` and `/terms` to `sitemap.xml`.
+- **After deploy:** add the site in Google Search Console (DNS verification works with Vercel DNS) and submit `https://www.tenzorllc.com/sitemap.xml`. Do the same in Bing Webmaster Tools, which can import from Search Console.
+- **Update `<lastmod>`** in `sitemap.xml` when the home page content changes meaningfully.
+- **If you change the headline,** regenerate `og-image.png` so link previews match.
 
 ## Editing content
 
