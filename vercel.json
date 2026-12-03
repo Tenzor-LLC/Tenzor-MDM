@@ -4,25 +4,25 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "homepage-iota-lime.vercel.app"
         }
       ],
-      "destination": "https://www.tenzorllc.com/:path*",
+      "destination": "https://www.tenzorllc.com/$1",
       "permanent": true
     },
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "tenzorllc.com"
         }
       ],
-      "destination": "https://www.tenzorllc.com/:path*",
+      "destination": "https://www.tenzorllc.com/$1",
       "permanent": true
     }
   ],
